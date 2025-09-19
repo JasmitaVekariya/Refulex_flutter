@@ -1,0 +1,151 @@
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../models/user_model.dart';
+import '../services/auth_service.dart';
+
+class AuthProvider with ChangeNotifier {
+  User? _user;
+  String? _token;
+  bool _isLoading = false;
+
+  User? get user => _user;
+  String? get token => _token;
+  bool get isAuthenticated => _user != null && _token != null;
+  bool get isLoading => _isLoading;
+
+  final AuthService _authService = AuthService();
+
+  Future<void> checkAuthStatus() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final token = prefs.getString('token');
+      
+      if (token != null) {
+        _token = token;
+        // You could verify token with backend here
+        final userData = prefs.getString('user');
+        if (userData != null) {
+          // Parse user data from stored string
+          _user = User.fromJson({
+            'id': prefs.getString('user_id') ?? '',
+            'name': prefs.getString('user_name') ?? '',
+            'email': prefs.getString('user_email') ?? '',
+            'role': prefs.getString('user_role') ?? 'customer',
+            'lat': prefs.getDouble('user_lat') ?? 0.0,
+            'lng': prefs.getDouble('user_lng') ?? 0.0,
+          });
+        }
+      }
+    } catch (e) {
+      print('Error checking auth status: $e');
+    }
+
+    _isLoading = false;
+    notifyListeners();
+  }
+
+  Future<bool> login(String email, String password) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      print('AuthProvider: Starting login for $email');
+      final response = await _authService.login(email, password);
+      print('AuthProvider: Login response: $response');
+      
+      if (response['success']) {
+        print('AuthProvider: Login successful, saving user data');
+        _user = User.fromJson(response['user']);
+        _token = response['token'];
+        
+        // Save to shared preferences
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', _token!);
+        await prefs.setString('user_id', _user!.id);
+        await prefs.setString('user_name', _user!.name);
+        await prefs.setString('user_email', _user!.email);
+        await prefs.setString('user_role', _user!.role);
+        await prefs.setDouble('user_lat', _user!.lat);
+        await prefs.setDouble('user_lng', _user!.lng);
+        
+        print('AuthProvider: User data saved successfully');
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      } else {
+        print('AuthProvider: Login failed: ${response['message']}');
+      }
+    } catch (e) {
+      print('AuthProvider: Login error: $e');
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<bool> register(String name, String email, String password, String role) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      print('AuthProvider: Starting registration for $email');
+      final response = await _authService.register(name, email, password, role);
+      print('AuthProvider: Registration response: $response');
+      
+      if (response['success']) {
+        print('AuthProvider: Registration successful, saving user data');
+        _user = User.fromJson(response['user']);
+        _token = response['token'];
+        
+        // Save to shared preferences
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('token', _token!);
+        await prefs.setString('user_id', _user!.id);
+        await prefs.setString('user_name', _user!.name);
+        await prefs.setString('user_email', _user!.email);
+        await prefs.setString('user_role', _user!.role);
+        await prefs.setDouble('user_lat', _user!.lat);
+        await prefs.setDouble('user_lng', _user!.lng);
+        
+        print('AuthProvider: User data saved successfully');
+        _isLoading = false;
+        notifyListeners();
+        return true;
+      } else {
+        print('AuthProvider: Registration failed: ${response['message']}');
+      }
+    } catch (e) {
+      print('AuthProvider: Register error: $e');
+    }
+
+    _isLoading = false;
+    notifyListeners();
+    return false;
+  }
+
+  Future<void> logout() async {
+    _user = null;
+    _token = null;
+    
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
+    
+    notifyListeners();
+  }
+
+  void updateUser(Map<String, dynamic> userData) {
+    _user = User.fromJson(userData);
+    
+    // Update shared preferences
+    SharedPreferences.getInstance().then((prefs) async {
+      await prefs.setString('user_name', _user!.name);
+      await prefs.setString('user_email', _user!.email);
+    });
+    
+    notifyListeners();
+  }
+}
