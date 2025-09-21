@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 import 'pump_creation_screen.dart';
 import 'pump_update_screen.dart';
 
@@ -92,38 +93,81 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
         title: const Text('My Pumps'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_outlined),
             onPressed: _loadMyPumps,
           ),
         ],
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text(
+                    'Loading pumps...',
+                    style: TextStyle(color: AppTheme.textSecondary),
+                  ),
+                ],
+              ),
+            )
           : _pumps.isEmpty
-              ? const Center(
+              ? Center(
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Icon(
-                        Icons.local_gas_station,
-                        size: 80,
-                        color: Colors.grey,
+                      Container(
+                        padding: const EdgeInsets.all(24),
+                        decoration: BoxDecoration(
+                          color: AppTheme.lightGray,
+                          shape: BoxShape.circle,
+                        ),
+                        child: const Icon(
+                          Icons.local_gas_station_outlined,
+                          size: 64,
+                          color: AppTheme.textMuted,
+                        ),
                       ),
-                      SizedBox(height: 16),
-                      Text(
+                      const SizedBox(height: 24),
+                      const Text(
                         'No pumps yet',
-                        style: TextStyle(fontSize: 18, color: Colors.grey),
+                        style: TextStyle(
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
                       ),
-                      SizedBox(height: 8),
-                      Text(
-                        'Add your first fuel station',
-                        style: TextStyle(color: Colors.grey),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Add your first fuel station to get started',
+                        style: TextStyle(
+                          fontSize: 16,
+                          color: AppTheme.textSecondary,
+                        ),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 24),
+                      ElevatedButton.icon(
+                        onPressed: () async {
+                          final result = await Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const PumpCreationScreen(),
+                            ),
+                          );
+                          
+                          if (result == true) {
+                            _loadMyPumps();
+                          }
+                        },
+                        icon: const Icon(Icons.add),
+                        label: const Text('Add First Pump'),
                       ),
                     ],
                   ),
@@ -140,20 +184,41 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                       return Card(
                         margin: const EdgeInsets.only(bottom: 16),
                         child: Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(20),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
+                              // Header with pump name and menu
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Expanded(
-                                    child: Text(
-                                      pump.name,
-                                      style: const TextStyle(
-                                        fontSize: 18,
-                                        fontWeight: FontWeight.bold,
-                                      ),
+                                    child: Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(8),
+                                          decoration: BoxDecoration(
+                                            color: AppTheme.primaryColor.withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                          child: const Icon(
+                                            Icons.local_gas_station,
+                                            color: AppTheme.primaryColor,
+                                            size: 20,
+                                          ),
+                                        ),
+                                        const SizedBox(width: 12),
+                                        Expanded(
+                                          child: Text(
+                                            pump.name,
+                                            style: const TextStyle(
+                                              fontSize: 18,
+                                              fontWeight: FontWeight.bold,
+                                              color: AppTheme.textPrimary,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   PopupMenuButton(
@@ -162,7 +227,7 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                                         value: 'edit',
                                         child: Row(
                                           children: [
-                                            Icon(Icons.edit),
+                                            Icon(Icons.edit_outlined, color: AppTheme.primaryColor),
                                             SizedBox(width: 8),
                                             Text('Edit'),
                                           ],
@@ -172,9 +237,9 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                                         value: 'delete',
                                         child: Row(
                                           children: [
-                                            Icon(Icons.delete, color: Colors.red),
+                                            Icon(Icons.delete_outline, color: AppTheme.dangerColor),
                                             SizedBox(width: 8),
-                                            Text('Delete', style: TextStyle(color: Colors.red)),
+                                            Text('Delete', style: TextStyle(color: AppTheme.dangerColor)),
                                           ],
                                         ),
                                       ),
@@ -188,7 +253,6 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                                           ),
                                         );
                                         
-                                        // Refresh pumps if update was successful
                                         if (result == true) {
                                           _loadMyPumps();
                                         }
@@ -199,28 +263,57 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 8),
-                              Row(
-                                children: [
-                                  const Icon(Icons.location_on, size: 16, color: Colors.grey),
-                                  const SizedBox(width: 4),
-                                  Text('${pump.lat.toStringAsFixed(4)}, ${pump.lng.toStringAsFixed(4)}'),
-                                ],
-                              ),
-                              const SizedBox(height: 4),
-                              Row(
-                                children: [
-                                  const Icon(Icons.attach_money, size: 16, color: Colors.green),
-                                  const SizedBox(width: 4),
-                                  Text(
-                                    '\$${pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
-                                    style: const TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.green,
+                              const SizedBox(height: 16),
+                              
+                              // Pump details
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.lightGray,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.location_on_outlined,
+                                          size: 16,
+                                          color: AppTheme.textSecondary,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Expanded(
+                                          child: Text(
+                                            '${pump.lat.toStringAsFixed(4)}, ${pump.lng.toStringAsFixed(4)}',
+                                            style: const TextStyle(
+                                              color: AppTheme.textSecondary,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
-                                  ),
-                                ],
+                                    const SizedBox(height: 12),
+                                    Row(
+                                      children: [
+                                        const Icon(
+                                          Icons.attach_money,
+                                          size: 16,
+                                          color: AppTheme.successColor,
+                                        ),
+                                        const SizedBox(width: 8),
+                                        Text(
+                                          '\$${pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
+                                          style: const TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.bold,
+                                            color: AppTheme.successColor,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),
@@ -229,7 +322,7 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                     },
                   ),
                 ),
-      floatingActionButton: FloatingActionButton(
+      floatingActionButton: FloatingActionButton.extended(
         onPressed: () async {
           final result = await Navigator.push(
             context,
@@ -238,12 +331,14 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
             ),
           );
           
-          // Refresh pumps if a new one was created
           if (result == true) {
             _loadMyPumps();
           }
         },
-        child: const Icon(Icons.add),
+        icon: const Icon(Icons.add),
+        label: const Text('Add Pump'),
+        backgroundColor: AppTheme.primaryColor,
+        foregroundColor: AppTheme.white,
       ),
     );
   }
@@ -252,19 +347,38 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Delete Pump'),
-        content: const Text('Are you sure you want to delete this pump?'),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+        ),
+        title: const Row(
+          children: [
+            Icon(
+              Icons.warning_outlined,
+              color: AppTheme.dangerColor,
+              size: 24,
+            ),
+            SizedBox(width: 8),
+            Text('Delete Pump'),
+          ],
+        ),
+        content: const Text(
+          'Are you sure you want to delete this pump? This action cannot be undone.',
+          style: TextStyle(color: AppTheme.textSecondary),
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Cancel'),
           ),
-          TextButton(
+          ElevatedButton(
             onPressed: () {
               Navigator.pop(context);
               _deletePump(pumpId);
             },
-            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: AppTheme.dangerColor,
+              foregroundColor: AppTheme.white,
+            ),
             child: const Text('Delete'),
           ),
         ],

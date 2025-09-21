@@ -4,6 +4,7 @@ import 'screens/auth/login_screen.dart';
 import 'screens/customer/customer_home_screen.dart';
 import 'screens/owner/owner_home_screen.dart';
 import 'providers/auth_provider.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const RefulexApp());
@@ -20,10 +21,7 @@ class RefulexApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Refulex',
-        theme: ThemeData(
-          primarySwatch: Colors.blue,
-          useMaterial3: true,
-        ),
+        theme: AppTheme.lightTheme,
         home: const AuthWrapper(),
         debugShowCheckedModeBanner: false,
       ),

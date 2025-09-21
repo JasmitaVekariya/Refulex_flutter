@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 
 class PumpUpdateScreen extends StatefulWidget {
   final Pump pump;
@@ -109,119 +110,173 @@ class _PumpUpdateScreenState extends State<PumpUpdateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
         title: const Text('Update Pump'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(16.0),
         child: Form(
           key: _formKey,
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                TextFormField(
-                  controller: _nameController,
-                  decoration: const InputDecoration(
-                    labelText: 'Pump Name',
-                    prefixIcon: Icon(Icons.local_gas_station),
-                    border: OutlineInputBorder(),
-                  ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter pump name';
-                    }
-                    return null;
-                  },
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // Header
+              const Text(
+                'Update Pump',
+                style: TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                  color: AppTheme.textPrimary,
                 ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Expanded(
-                      child: TextFormField(
-                        controller: _latController,
-                        keyboardType: TextInputType.number,
+              ),
+              const SizedBox(height: 8),
+              const Text(
+                'Modify your fuel station details',
+                style: TextStyle(
+                  fontSize: 16,
+                  color: AppTheme.textSecondary,
+                ),
+              ),
+              const SizedBox(height: 24),
+              
+              // Pump Details Card
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.edit_outlined,
+                            color: AppTheme.primaryColor,
+                            size: 20,
+                          ),
+                          const SizedBox(width: 8),
+                          const Text(
+                            'Pump Details',
+                            style: TextStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.bold,
+                              color: AppTheme.textPrimary,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      TextFormField(
+                        controller: _nameController,
                         decoration: const InputDecoration(
-                          labelText: 'Latitude',
-                          prefixIcon: Icon(Icons.location_on),
-                          border: OutlineInputBorder(),
+                          labelText: 'Pump Name',
+                          prefixIcon: Icon(Icons.local_gas_station_outlined),
+                          hintText: 'Enter pump station name',
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Enter latitude';
-                          }
-                          if (double.tryParse(value) == null) {
-                            return 'Invalid latitude';
+                            return 'Please enter pump name';
                           }
                           return null;
                         },
                       ),
-                    ),
-                    const SizedBox(width: 16),
-                    Expanded(
-                      child: TextFormField(
-                        controller: _lngController,
+                      const SizedBox(height: 20),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: TextFormField(
+                              controller: _latController,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'Latitude',
+                                prefixIcon: Icon(Icons.location_on_outlined),
+                                hintText: 'Enter latitude',
+                              ),
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Enter latitude';
+                                }
+                                if (double.tryParse(value) == null) {
+                                  return 'Invalid latitude';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                          const SizedBox(width: 16),
+                          Expanded(
+                            child: TextFormField(
+                              controller: _lngController,
+                              keyboardType: TextInputType.number,
+                              decoration: const InputDecoration(
+                                labelText: 'Longitude',
+                                prefixIcon: Icon(Icons.location_on_outlined),
+                                hintText: 'Enter longitude',
+                              ),
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return 'Enter longitude';
+                                }
+                                if (double.tryParse(value) == null) {
+                                  return 'Invalid longitude';
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 20),
+                      TextFormField(
+                        controller: _priceController,
                         keyboardType: TextInputType.number,
                         decoration: const InputDecoration(
-                          labelText: 'Longitude',
-                          prefixIcon: Icon(Icons.location_on),
-                          border: OutlineInputBorder(),
+                          labelText: 'Fuel Price per Litre',
+                          prefixIcon: Icon(Icons.attach_money),
+                          hintText: 'Enter price per litre',
+                          suffixText: '\$',
                         ),
                         validator: (value) {
                           if (value == null || value.isEmpty) {
-                            return 'Enter longitude';
+                            return 'Please enter fuel price';
                           }
                           if (double.tryParse(value) == null) {
-                            return 'Invalid longitude';
+                            return 'Invalid price';
+                          }
+                          if (double.parse(value) <= 0) {
+                            return 'Price must be greater than 0';
                           }
                           return null;
                         },
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 16),
-                TextFormField(
-                  controller: _priceController,
-                  keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Fuel Price per Litre (\$)',
-                    prefixIcon: Icon(Icons.attach_money),
-                    border: OutlineInputBorder(),
+                    ],
                   ),
-                  validator: (value) {
-                    if (value == null || value.isEmpty) {
-                      return 'Please enter fuel price';
-                    }
-                    if (double.tryParse(value) == null) {
-                      return 'Invalid price';
-                    }
-                    if (double.parse(value) <= 0) {
-                      return 'Price must be greater than 0';
-                    }
-                    return null;
-                  },
                 ),
-                const SizedBox(height: 24),
-                ElevatedButton(
+              ),
+              const SizedBox(height: 24),
+                
+              // Update Button
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
                   onPressed: _isLoading ? null : _updatePump,
+                  icon: _isLoading
+                      ? const SizedBox(
+                          width: 20,
+                          height: 20,
+                          child: CircularProgressIndicator(
+                            color: AppTheme.white,
+                            strokeWidth: 2,
+                          ),
+                        )
+                      : const Icon(Icons.save),
+                  label: Text(_isLoading ? 'Updating...' : 'Update Pump'),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(8),
-                    ),
                   ),
-                  child: _isLoading
-                      ? const CircularProgressIndicator(color: Colors.white)
-                      : const Text(
-                          'Update Pump',
-                          style: TextStyle(fontSize: 16),
-                        ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

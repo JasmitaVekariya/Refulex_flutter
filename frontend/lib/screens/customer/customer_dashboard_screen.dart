@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import '../../models/order_model.dart';
 import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
+import '../../theme/app_theme.dart';
 import 'order_creation_screen.dart';
 
 class CustomerDashboardScreen extends StatefulWidget {
@@ -149,36 +150,36 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
   }
 
   Color _getStatusColor(String status) {
-    switch (status) {
-      case 'pending':
-        return Colors.orange;
-      case 'accepted':
-        return Colors.blue;
-      case 'delivered':
-        return Colors.green;
-      case 'cancelled':
-        return Colors.red;
-      default:
-        return Colors.grey;
-    }
+    return AppTheme.getStatusColor(status);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: AppTheme.backgroundColor,
       appBar: AppBar(
         title: const Text('Dashboard'),
-        backgroundColor: Colors.blue,
-        foregroundColor: Colors.white,
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh_outlined),
             onPressed: _loadData,
           ),
         ],
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator())
+          ? const Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  CircularProgressIndicator(),
+                  SizedBox(height: 16),
+                  Text(
+                    'Loading dashboard...',
+                    style: TextStyle(color: AppTheme.textSecondary),
+                  ),
+                ],
+              ),
+            )
           : SingleChildScrollView(
               padding: const EdgeInsets.all(16),
               child: Column(
@@ -186,61 +187,98 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                 children: [
                   // Welcome Card
                   Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text(
-                            'Welcome to Refulex!',
-                            style: TextStyle(
-                              fontSize: 24,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Get fuel delivered to your location quickly and safely.',
-                            style: TextStyle(
-                              fontSize: 16,
-                              color: Colors.grey,
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: ElevatedButton.icon(
-                                  onPressed: () {
-                                    // Navigate to map (index 1)
-                                    widget.onNavigate(1);
-                                  },
-                                  icon: const Icon(Icons.map),
-                                  label: const Text('Find Stations'),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.blue,
-                                    foregroundColor: Colors.white,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [
+                            AppTheme.primaryColor,
+                            AppTheme.primaryColor.withOpacity(0.8),
+                          ],
+                        ),
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.white.withOpacity(0.2),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.local_gas_station,
+                                    color: AppTheme.white,
+                                    size: 32,
                                   ),
                                 ),
-                              ),
-                              const SizedBox(width: 16),
-                              Expanded(
-                                child: ElevatedButton.icon(
-                                  onPressed: () {
-                                    // Navigate to orders (index 2)
-                                    widget.onNavigate(2);
-                                  },
-                                  icon: const Icon(Icons.list_alt),
-                                  label: const Text('My Orders'),
-                                  style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.green,
-                                    foregroundColor: Colors.white,
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        'Welcome to Refulex!',
+                                        style: TextStyle(
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold,
+                                          color: AppTheme.white,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 8),
+                                      const Text(
+                                        'Get fuel delivered to your location quickly and safely.',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          color: AppTheme.white,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                            const SizedBox(height: 24),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: ElevatedButton.icon(
+                                    onPressed: () {
+                                      widget.onNavigate(1);
+                                    },
+                                    icon: const Icon(Icons.map_outlined),
+                                    label: const Text('Find Stations'),
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: AppTheme.white,
+                                      foregroundColor: AppTheme.primaryColor,
+                                      elevation: 0,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 16),
+                                Expanded(
+                                  child: OutlinedButton.icon(
+                                    onPressed: () {
+                                      widget.onNavigate(2);
+                                    },
+                                    icon: const Icon(Icons.list_alt_outlined),
+                                    label: const Text('My Orders'),
+                                    style: OutlinedButton.styleFrom(
+                                      foregroundColor: AppTheme.white,
+                                      side: const BorderSide(color: AppTheme.white),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -252,25 +290,38 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                       Expanded(
                         child: Card(
                           child: Padding(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(20),
                             child: Column(
                               children: [
-                                const Icon(
-                                  Icons.local_gas_station,
-                                  size: 32,
-                                  color: Colors.blue,
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.primaryColor.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.local_gas_station,
+                                    size: 28,
+                                    color: AppTheme.primaryColor,
+                                  ),
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: 12),
                                 Text(
                                   '${_recentOrders.length}',
                                   style: const TextStyle(
-                                    fontSize: 24,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.bold,
+                                    color: AppTheme.textPrimary,
                                   ),
                                 ),
+                                const SizedBox(height: 4),
                                 const Text(
                                   'Total Orders',
-                                  style: TextStyle(color: Colors.grey),
+                                  style: TextStyle(
+                                    color: AppTheme.textSecondary,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ],
                             ),
@@ -281,25 +332,38 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                       Expanded(
                         child: Card(
                           child: Padding(
-                            padding: const EdgeInsets.all(16),
+                            padding: const EdgeInsets.all(20),
                             child: Column(
                               children: [
-                                const Icon(
-                                  Icons.pending,
-                                  size: 32,
-                                  color: Colors.orange,
+                                Container(
+                                  padding: const EdgeInsets.all(12),
+                                  decoration: BoxDecoration(
+                                    color: AppTheme.warningColor.withOpacity(0.1),
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                  child: const Icon(
+                                    Icons.pending_outlined,
+                                    size: 28,
+                                    color: AppTheme.warningColor,
+                                  ),
                                 ),
-                                const SizedBox(height: 8),
+                                const SizedBox(height: 12),
                                 Text(
                                   '${_recentOrders.where((o) => o.status == 'pending').length}',
                                   style: const TextStyle(
-                                    fontSize: 24,
+                                    fontSize: 28,
                                     fontWeight: FontWeight.bold,
+                                    color: AppTheme.textPrimary,
                                   ),
                                 ),
+                                const SizedBox(height: 4),
                                 const Text(
                                   'Pending',
-                                  style: TextStyle(color: Colors.grey),
+                                  style: TextStyle(
+                                    color: AppTheme.textSecondary,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w500,
+                                  ),
                                 ),
                               ],
                             ),
@@ -311,37 +375,80 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                   const SizedBox(height: 24),
                   
                   // Nearby Pumps Section
-                  const Text(
-                    'Nearby Fuel Stations (10km)',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.local_gas_station_outlined,
+                        color: AppTheme.primaryColor,
+                        size: 24,
+                      ),
+                      const SizedBox(width: 8),
+                      const Text(
+                        'Nearby Fuel Stations',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
+                      ),
+                      const Spacer(),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 8,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppTheme.primaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: const Text(
+                          '10km radius',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: AppTheme.primaryColor,
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   
                   if (_nearbyPumps.isEmpty)
                     Card(
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(32),
                         child: Column(
                           children: [
-                            const Icon(
-                              Icons.local_gas_station_outlined,
-                              size: 48,
-                              color: Colors.grey,
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: AppTheme.lightGray,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.local_gas_station_outlined,
+                                size: 48,
+                                color: AppTheme.textMuted,
+                              ),
                             ),
-                            const SizedBox(height: 8),
+                            const SizedBox(height: 16),
                             const Text(
                               'No nearby stations found',
                               style: TextStyle(
-                                fontSize: 16,
-                                color: Colors.grey,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.textPrimary,
                               ),
                             ),
+                            const SizedBox(height: 8),
                             const Text(
-                              'Try expanding your search area',
-                              style: TextStyle(color: Colors.grey),
+                              'Try expanding your search area or check back later',
+                              style: TextStyle(
+                                color: AppTheme.textSecondary,
+                                fontSize: 14,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
                           ],
                         ),
@@ -363,20 +470,22 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                             }
                           });
                         },
+                        borderRadius: BorderRadius.circular(12),
                         child: Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(20),
                           child: Row(
                             children: [
                               Container(
-                                width: 48,
-                                height: 48,
+                                width: 56,
+                                height: 56,
                                 decoration: BoxDecoration(
-                                  color: Colors.blue.withOpacity(0.1),
-                                  borderRadius: BorderRadius.circular(8),
+                                  color: AppTheme.primaryColor.withOpacity(0.1),
+                                  borderRadius: BorderRadius.circular(12),
                                 ),
                                 child: const Icon(
                                   Icons.local_gas_station,
-                                  color: Colors.blue,
+                                  color: AppTheme.primaryColor,
+                                  size: 28,
                                 ),
                               ),
                               const SizedBox(width: 16),
@@ -387,32 +496,56 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                     Text(
                                       pump.name,
                                       style: const TextStyle(
-                                        fontSize: 16,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.bold,
+                                        color: AppTheme.textPrimary,
                                       ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    Row(
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 4,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: AppTheme.successColor.withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                          child: Text(
+                                            '\$${pump.fuelPricePerLitre.toStringAsFixed(2)}/L',
+                                            style: const TextStyle(
+                                              color: AppTheme.successColor,
+                                              fontWeight: FontWeight.bold,
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        ),
+                                      ],
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
-                                      'Price: \$${pump.fuelPricePerLitre.toStringAsFixed(2)}/L',
-                                      style: const TextStyle(
-                                        color: Colors.green,
-                                        fontWeight: FontWeight.w600,
-                                      ),
-                                    ),
-                                    Text(
                                       'Owner: ${pump.ownerName}',
                                       style: const TextStyle(
-                                        color: Colors.grey,
-                                        fontSize: 12,
+                                        color: AppTheme.textSecondary,
+                                        fontSize: 13,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              const Icon(
-                                Icons.arrow_forward_ios,
-                                color: Colors.grey,
-                                size: 16,
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: AppTheme.lightGray,
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                                child: const Icon(
+                                  Icons.arrow_forward_ios,
+                                  color: AppTheme.textMuted,
+                                  size: 16,
+                                ),
                               ),
                             ],
                           ),
@@ -423,12 +556,23 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                   const SizedBox(height: 24),
                   
                   // Recent Orders
-                  const Text(
-                    'Recent Orders',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row(
+                    children: [
+                      Icon(
+                        Icons.history_outlined,
+                        color: AppTheme.primaryColor,
+                        size: 24,
+                      ),
+                      const SizedBox(width: 8),
+                      const Text(
+                        'Recent Orders',
+                        style: TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: AppTheme.textPrimary,
+                        ),
+                      ),
+                    ],
                   ),
                   const SizedBox(height: 16),
                   
@@ -438,30 +582,42 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                         padding: const EdgeInsets.all(32),
                         child: Column(
                           children: [
-                            const Icon(
-                              Icons.shopping_cart_outlined,
-                              size: 64,
-                              color: Colors.grey,
+                            Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: AppTheme.lightGray,
+                                shape: BoxShape.circle,
+                              ),
+                              child: const Icon(
+                                Icons.shopping_cart_outlined,
+                                size: 48,
+                                color: AppTheme.textMuted,
+                              ),
                             ),
                             const SizedBox(height: 16),
                             const Text(
                               'No orders yet',
                               style: TextStyle(
                                 fontSize: 18,
-                                color: Colors.grey,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.textPrimary,
                               ),
                             ),
                             const SizedBox(height: 8),
                             const Text(
                               'Start by finding nearby fuel stations',
-                              style: TextStyle(color: Colors.grey),
+                              style: TextStyle(
+                                color: AppTheme.textSecondary,
+                                fontSize: 14,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 20),
                             ElevatedButton.icon(
                               onPressed: () {
                                 widget.onNavigate(1);
                               },
-                              icon: const Icon(Icons.map),
+                              icon: const Icon(Icons.map_outlined),
                               label: const Text('Find Stations'),
                             ),
                           ],
@@ -472,7 +628,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                     ..._recentOrders.map((order) => Card(
                       margin: const EdgeInsets.only(bottom: 12),
                       child: Padding(
-                        padding: const EdgeInsets.all(16),
+                        padding: const EdgeInsets.all(20),
                         child: Row(
                           children: [
                             Container(
@@ -483,7 +639,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                 shape: BoxShape.circle,
                               ),
                             ),
-                            const SizedBox(width: 12),
+                            const SizedBox(width: 16),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -491,29 +647,57 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                   Text(
                                     order.pumpName,
                                     style: const TextStyle(
+                                      fontSize: 16,
                                       fontWeight: FontWeight.bold,
+                                      color: AppTheme.textPrimary,
                                     ),
                                   ),
-                                  Text(
-                                    '${order.litres}L • \$${order.totalAmount.toStringAsFixed(2)}',
-                                    style: const TextStyle(color: Colors.grey),
+                                  const SizedBox(height: 4),
+                                  Row(
+                                    children: [
+                                      Text(
+                                        '${order.litres}L',
+                                        style: const TextStyle(
+                                          color: AppTheme.textSecondary,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Container(
+                                        width: 4,
+                                        height: 4,
+                                        decoration: const BoxDecoration(
+                                          color: AppTheme.textMuted,
+                                          shape: BoxShape.circle,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 8),
+                                      Text(
+                                        '\$${order.totalAmount.toStringAsFixed(2)}',
+                                        style: const TextStyle(
+                                          color: AppTheme.successColor,
+                                          fontWeight: FontWeight.bold,
+                                          fontSize: 14,
+                                        ),
+                                      ),
+                                    ],
                                   ),
                                 ],
                               ),
                             ),
                             Container(
                               padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
+                                horizontal: 12,
+                                vertical: 6,
                               ),
                               decoration: BoxDecoration(
                                 color: _getStatusColor(order.status),
-                                borderRadius: BorderRadius.circular(12),
+                                borderRadius: BorderRadius.circular(16),
                               ),
                               child: Text(
                                 order.status.toUpperCase(),
                                 style: const TextStyle(
-                                  color: Colors.white,
+                                  color: AppTheme.white,
                                   fontSize: 12,
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -529,3 +713,4 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
     );
   }
 }
+
