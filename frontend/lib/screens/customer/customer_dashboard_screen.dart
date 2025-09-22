@@ -8,6 +8,7 @@ import '../../models/order_model.dart';
 import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../services/location_service.dart';
 import 'order_creation_screen.dart';
 
 class CustomerDashboardScreen extends StatefulWidget {
@@ -33,28 +34,37 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
 
   Future<void> _getCurrentLocation() async {
     try {
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-
-      if (permission == LocationPermission.deniedForever) {
-        // Set default location (New York)
-        setState(() {
-          _currentLocation = const LatLng(40.7128, -74.0060);
-        });
+      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+      final user = authProvider.user;
+      
+      // First, check if user has a manually set location (not default 0,0)
+      if (user != null && (user.lat != 0.0 || user.lng != 0.0)) {
+        print('CustomerDashboardScreen: Using user\'s manually set location: ${user.lat}, ${user.lng}');
+        if (mounted) {
+          setState(() {
+            _currentLocation = LatLng(user.lat, user.lng);
+          });
+        }
         await _loadData();
         return;
       }
-
-      Position position = await Geolocator.getCurrentPosition(
-        desiredAccuracy: LocationAccuracy.high,
-      );
-
+      
+      // If no manual location, get current GPS location
+      print('CustomerDashboardScreen: No manual location found, getting current GPS location');
+      final location = await LocationService.getCurrentLocation();
+      
       if (mounted) {
         setState(() {
-          _currentLocation = LatLng(position.latitude, position.longitude);
+          _currentLocation = location ?? LocationService.getDefaultLocation();
         });
+      }
+
+      // Update location in backend if we got a valid GPS location
+      if (location != null) {
+        final token = authProvider.token;
+        if (token != null) {
+          await LocationService.updateUserLocation(token, location.latitude, location.longitude, context: context);
+        }
       }
 
       await _loadData();
@@ -63,7 +73,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
       // Set default location (New York)
       if (mounted) {
         setState(() {
-          _currentLocation = const LatLng(40.7128, -74.0060);
+          _currentLocation = LocationService.getDefaultLocation();
         });
       }
       await _loadData();
@@ -114,7 +124,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
 
       final response = await http.get(
         Uri.parse(
-          'http://10.174.143.160:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=10',
+          'http://10.174.143.160:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=25',
         ),
         headers: {
           'Authorization': 'Bearer $token',
@@ -402,7 +412,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: const Text(
-                          '10km radius',
+                          '25km radius',
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -514,7 +524,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                             borderRadius: BorderRadius.circular(8),
                                           ),
                                           child: Text(
-                                            '\$${pump.fuelPricePerLitre.toStringAsFixed(2)}/L',
+                                            '₹${pump.fuelPricePerLitre.toStringAsFixed(2)}/L',
                                             style: const TextStyle(
                                               color: AppTheme.successColor,
                                               fontWeight: FontWeight.bold,
@@ -673,7 +683,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
-                                        '\$${order.totalAmount.toStringAsFixed(2)}',
+                                        '₹${order.totalAmount.toStringAsFixed(2)}',
                                         style: const TextStyle(
                                           color: AppTheme.successColor,
                                           fontWeight: FontWeight.bold,

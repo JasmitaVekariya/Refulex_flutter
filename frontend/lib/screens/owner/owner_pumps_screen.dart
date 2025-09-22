@@ -303,7 +303,7 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
                                         ),
                                         const SizedBox(width: 8),
                                         Text(
-                                          '\$${pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
+                                          '₹${pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
                                           style: const TextStyle(
                                             fontSize: 16,
                                             fontWeight: FontWeight.bold,

@@ -239,7 +239,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                             ),
                                           ),
                                           Text(
-                                            '\$${order.fuelCost.toStringAsFixed(2)}',
+                                            '₹${order.fuelCost.toStringAsFixed(2)}',
                                             style: const TextStyle(
                                               color: AppTheme.textPrimary,
                                               fontSize: 14,
@@ -260,7 +260,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                             ),
                                           ),
                                           Text(
-                                            '\$${order.deliveryCharge.toStringAsFixed(2)}',
+                                            '₹${order.deliveryCharge.toStringAsFixed(2)}',
                                             style: const TextStyle(
                                               color: AppTheme.textPrimary,
                                               fontSize: 14,
@@ -282,7 +282,7 @@ class _CustomerOrdersScreenState extends State<CustomerOrdersScreen> {
                                             ),
                                           ),
                                           Text(
-                                            '\$${order.totalAmount.toStringAsFixed(2)}',
+                                            '₹${order.totalAmount.toStringAsFixed(2)}',
                                             style: const TextStyle(
                                               fontSize: 18,
                                               fontWeight: FontWeight.bold,

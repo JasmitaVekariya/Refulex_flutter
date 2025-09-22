@@ -250,13 +250,13 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   children: [
                     _buildDetailRow('Fuel Station', order.pumpName),
                     _buildDetailRow('Fuel Amount', '${order.litres} litres'),
-                    _buildDetailRow('Fuel Cost', '\$${order.fuelCost.toStringAsFixed(2)}'),
+                    _buildDetailRow('Fuel Cost', '₹${order.fuelCost.toStringAsFixed(2)}'),
                     _buildDetailRow('Delivery Distance', '${order.deliveryDistanceKm} km'),
-                    _buildDetailRow('Delivery Charge', '\$${order.deliveryCharge.toStringAsFixed(2)}'),
+                    _buildDetailRow('Delivery Charge', '₹${order.deliveryCharge.toStringAsFixed(2)}'),
                     const Divider(color: AppTheme.borderColor),
                     _buildDetailRow(
                       'Total Amount',
-                      '\$${order.totalAmount.toStringAsFixed(2)}',
+                      '₹${order.totalAmount.toStringAsFixed(2)}',
                       isTotal: true,
                     ),
                   ],

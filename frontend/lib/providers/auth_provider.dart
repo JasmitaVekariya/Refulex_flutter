@@ -169,8 +169,56 @@ class AuthProvider with ChangeNotifier {
     SharedPreferences.getInstance().then((prefs) async {
       await prefs.setString('user_name', _user!.name);
       await prefs.setString('user_email', _user!.email);
+      await prefs.setDouble('user_lat', _user!.lat);
+      await prefs.setDouble('user_lng', _user!.lng);
     });
     
     notifyListeners();
+  }
+
+  void updateUserLocation(double lat, double lng) {
+    if (_user != null) {
+      _user = User(
+        id: _user!.id,
+        name: _user!.name,
+        email: _user!.email,
+        role: _user!.role,
+        lat: lat,
+        lng: lng,
+      );
+      
+      // Update shared preferences
+      SharedPreferences.getInstance().then((prefs) async {
+        await prefs.setDouble('user_lat', lat);
+        await prefs.setDouble('user_lng', lng);
+      });
+      
+      notifyListeners();
+    }
+  }
+
+  Future<void> refreshUserData() async {
+    if (_token == null) return;
+    
+    try {
+      print('AuthProvider: Refreshing user data from backend');
+      final response = await _authService.getUserProfile(_token!);
+      
+      if (response['success']) {
+        _user = User.fromJson(response['user']);
+        
+        // Update shared preferences
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('user_name', _user!.name);
+        await prefs.setString('user_email', _user!.email);
+        await prefs.setDouble('user_lat', _user!.lat);
+        await prefs.setDouble('user_lng', _user!.lng);
+        
+        print('AuthProvider: User data refreshed successfully');
+        notifyListeners();
+      }
+    } catch (e) {
+      print('AuthProvider: Error refreshing user data: $e');
+    }
   }
 }

@@ -121,4 +121,40 @@ class AuthService {
       };
     }
   }
+
+  Future<Map<String, dynamic>> getUserProfile(String token) async {
+    try {
+      print('Getting user profile...');
+      
+      final response = await http.get(
+        Uri.parse('$baseUrl/users/profile'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      print('Get profile response status: ${response.statusCode}');
+      print('Get profile response body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return {
+          'success': true,
+          'user': data['user'],
+        };
+      } else {
+        return {
+          'success': false,
+          'message': 'Failed to get user profile',
+        };
+      }
+    } catch (e) {
+      print('Get profile error: $e');
+      return {
+        'success': false,
+        'message': 'Network error: $e',
+      };
+    }
+  }
 }

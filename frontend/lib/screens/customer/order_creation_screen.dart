@@ -85,7 +85,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
       } catch (e) {
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Error: $e')),
+            SnackBar(content: Text('Error: ₹e')),
           );
         }
       }
@@ -172,7 +172,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            'Price: \$${widget.pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
+                            'Price: ₹${widget.pump.fuelPricePerLitre.toStringAsFixed(2)} per litre',
                             style: const TextStyle(
                               color: AppTheme.textSecondary,
                             ),
@@ -297,7 +297,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
                                     style: TextStyle(color: AppTheme.textSecondary),
                                   ),
                                   Text(
-                                    '\$${_fuelCost.toStringAsFixed(2)}',
+                                    '₹${_fuelCost.toStringAsFixed(2)}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       color: AppTheme.textPrimary,
@@ -314,7 +314,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
                                     style: TextStyle(color: AppTheme.textSecondary),
                                   ),
                                   Text(
-                                    '\$${_deliveryCharge.toStringAsFixed(2)}',
+                                    '₹${_deliveryCharge.toStringAsFixed(2)}',
                                     style: const TextStyle(
                                       fontWeight: FontWeight.w600,
                                       color: AppTheme.textPrimary,
@@ -335,7 +335,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
                                     ),
                                   ),
                                   Text(
-                                    '\$${_totalAmount.toStringAsFixed(2)}',
+                                    '₹${_totalAmount.toStringAsFixed(2)}',
                                     style: const TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.bold,

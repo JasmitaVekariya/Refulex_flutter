@@ -263,7 +263,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
         Expanded(
           child: _buildMetricCard(
             'Total Revenue',
-            '\$${_analytics['totalRevenue']?.toStringAsFixed(2) ?? '0.00'}',
+            '₹${_analytics['totalRevenue']?.toStringAsFixed(2) ?? '0.00'}',
             Icons.attach_money,
             AppTheme.successColor,
           ),
@@ -278,7 +278,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
         Expanded(
           child: _buildMetricCard(
             'Total Profit',
-            '\$${_analytics['totalProfit']?.toStringAsFixed(2) ?? '0.00'}',
+            '₹${_analytics['totalProfit']?.toStringAsFixed(2) ?? '0.00'}',
             Icons.trending_up,
             AppTheme.warningColor,
           ),
@@ -287,7 +287,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
         Expanded(
           child: _buildMetricCard(
             'Avg Order Value',
-            '\$${_analytics['averageOrderValue']?.toStringAsFixed(2) ?? '0.00'}',
+            '₹${_analytics['averageOrderValue']?.toStringAsFixed(2) ?? '0.00'}',
             Icons.analytics,
             AppTheme.infoColor,
           ),
@@ -340,7 +340,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
                 Expanded(
                   child: _buildProfitItem(
                     'Revenue',
-                    '\$${totalRevenue.toStringAsFixed(2)}',
+                    '₹${totalRevenue.toStringAsFixed(2)}',
                     Icons.attach_money,
                     AppTheme.primaryColor,
                   ),
@@ -349,7 +349,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
                 Expanded(
                   child: _buildProfitItem(
                     'Profit',
-                    '\$${totalProfit.toStringAsFixed(2)}',
+                    '₹${totalProfit.toStringAsFixed(2)}',
                     Icons.trending_up,
                     AppTheme.warningColor,
                   ),
@@ -564,7 +564,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
                 Expanded(
                   child: _buildStatItem(
                     'Revenue',
-                    '\$${_analytics['revenueThisMonth']?.toStringAsFixed(2) ?? '0.00'}',
+                    '₹${_analytics['revenueThisMonth']?.toStringAsFixed(2) ?? '0.00'}',
                     Icons.attach_money,
                     AppTheme.successColor,
                   ),
@@ -573,7 +573,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
                 Expanded(
                   child: _buildStatItem(
                     'Profit',
-                    '\$${_analytics['profitThisMonth']?.toStringAsFixed(2) ?? '0.00'}',
+                    '₹${_analytics['profitThisMonth']?.toStringAsFixed(2) ?? '0.00'}',
                     Icons.trending_up,
                     AppTheme.warningColor,
                   ),
@@ -725,7 +725,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text(
-                '\$${order['totalAmount']?.toStringAsFixed(2) ?? '0.00'}',
+                '₹${order['totalAmount']?.toStringAsFixed(2) ?? '0.00'}',
                 style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   color: AppTheme.textPrimary,
