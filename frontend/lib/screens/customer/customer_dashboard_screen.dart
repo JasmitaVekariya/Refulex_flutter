@@ -9,6 +9,7 @@ import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../services/location_service.dart';
+import '../../services/delivery_service.dart';
 import 'order_creation_screen.dart';
 
 class CustomerDashboardScreen extends StatefulWidget {
@@ -542,6 +543,31 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
                                         fontSize: 13,
                                       ),
                                     ),
+                                    const SizedBox(height: 4),
+                                    if (_currentLocation != null)
+                                      Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 8,
+                                          vertical: 4,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppTheme.infoColor.withOpacity(0.1),
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Text(
+                                          DeliveryService.getDeliveryETA(
+                                            DeliveryService.getDeliveryTimeFromCoordinates(
+                                              _currentLocation!,
+                                              LatLng(pump.lat, pump.lng),
+                                            ),
+                                          ),
+                                          style: const TextStyle(
+                                            color: AppTheme.infoColor,
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
                                   ],
                                 ),
                               ),

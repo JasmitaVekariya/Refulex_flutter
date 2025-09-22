@@ -9,6 +9,7 @@ import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
 import '../../services/location_service.dart';
+import '../../services/delivery_service.dart';
 import 'order_creation_screen.dart';
 
 class CustomerMapScreen extends StatefulWidget {
@@ -194,95 +195,6 @@ class _CustomerMapScreenState extends State<CustomerMapScreen> {
     }
   }
 
-  Future<void> _seedTestData() async {
-    try {
-      final response = await http.post(
-        Uri.parse('http://10.174.143.160:5001/api/seed'),
-        headers: {
-          'Content-Type': 'application/json',
-        },
-      );
-
-      if (response.statusCode == 200) {
-        print('Test data seeded successfully');
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Test data created successfully'),
-            backgroundColor: AppTheme.successColor,
-          ),
-        );
-        // Reload pumps after seeding
-        await _loadNearbyPumps();
-      } else {
-        print('Failed to seed test data: ${response.statusCode}');
-        print('Response body: ${response.body}');
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Failed to create test data'),
-            backgroundColor: AppTheme.dangerColor,
-          ),
-        );
-      }
-    } catch (e) {
-      print('Error seeding test data: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Error creating test data'),
-          backgroundColor: AppTheme.dangerColor,
-        ),
-      );
-    }
-  }
-
-  Future<void> _testApiConnection() async {
-    try {
-      final authProvider = Provider.of<AuthProvider>(context, listen: false);
-      final token = authProvider.token;
-      
-      if (token == null) {
-        print('No auth token available');
-        return;
-      }
-
-      // Test the nearby pumps API with a simple call
-      final testUrl = 'http://10.174.143.160:5001/api/pumps/nearby?lat=40.7128&lng=-74.0060&radius=10';
-      print('Testing API connection: $testUrl');
-      
-      final response = await http.get(
-        Uri.parse(testUrl),
-        headers: {
-          'Authorization': 'Bearer $token',
-        },
-      );
-
-      print('API Test Response Status: ${response.statusCode}');
-      print('API Test Response Body: ${response.body}');
-      
-      if (response.statusCode == 200) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('API connection successful'),
-            backgroundColor: AppTheme.successColor,
-          ),
-        );
-      } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text('API connection failed: ${response.statusCode}'),
-            backgroundColor: AppTheme.dangerColor,
-          ),
-        );
-      }
-    } catch (e) {
-      print('API connection test error: $e');
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('API connection error: $e'),
-          backgroundColor: AppTheme.dangerColor,
-        ),
-      );
-    }
-  }
 
   Future<void> _loadNearbyPumps() async {
     if (_currentLocation == null) return;
@@ -484,6 +396,30 @@ class _CustomerMapScreenState extends State<CustomerMapScreen> {
                                       fontSize: 14,
                                       color: AppTheme.infoColor,
                                       fontWeight: FontWeight.w500,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 12),
+                                  Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 4,
+                                    ),
+                                    decoration: BoxDecoration(
+                                      color: AppTheme.successColor.withOpacity(0.1),
+                                      borderRadius: BorderRadius.circular(8),
+                                    ),
+                                    child: Text(
+                                      DeliveryService.getDeliveryETA(
+                                        DeliveryService.getDeliveryTimeFromCoordinates(
+                                          _currentLocation!,
+                                          LatLng(pump.lat, pump.lng),
+                                        ),
+                                      ),
+                                      style: const TextStyle(
+                                        color: AppTheme.successColor,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 12,
+                                      ),
                                     ),
                                   ),
                                 ],
@@ -1019,52 +955,6 @@ class _CustomerMapScreenState extends State<CustomerMapScreen> {
               icon: Icon(
                 _showRadiusCircle ? Icons.visibility : Icons.visibility_off,
                 color: _showRadiusCircle ? AppTheme.primaryColor : AppTheme.textMuted,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          
-          // Seed test data button
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              onPressed: _seedTestData,
-              icon: const Icon(
-                Icons.add_location,
-                color: AppTheme.successColor,
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          
-          // Test API button
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              onPressed: _testApiConnection,
-              icon: const Icon(
-                Icons.wifi,
-                color: AppTheme.infoColor,
               ),
             ),
           ),

@@ -305,8 +305,6 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
                             _buildInfoRow(Icons.business_outlined, 'Business Name', user.name),
                             _buildInfoRow(Icons.email_outlined, 'Email', user.email),
                             _buildInfoRow(Icons.badge_outlined, 'Role', user.role.toUpperCase()),
-                            _buildInfoRow(Icons.location_on_outlined, 'Location', 
-                                '${user.lat.toStringAsFixed(4)}, ${user.lng.toStringAsFixed(4)}'),
                           ],
                       ],
                     ),

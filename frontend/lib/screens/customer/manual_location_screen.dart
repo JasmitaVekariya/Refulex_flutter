@@ -303,32 +303,6 @@ class _ManualLocationScreenState extends State<ManualLocationScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    
-                    // Test Location Button (for debugging)
-                    SizedBox(
-                      width: double.infinity,
-                      child: OutlinedButton.icon(
-                        onPressed: () {
-                          final testLocation = const LatLng(40.7128, -74.0060); // New York
-                          _onMapTap(testLocation);
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Test location set (New York)'),
-                              backgroundColor: AppTheme.infoColor,
-                              duration: Duration(seconds: 2),
-                            ),
-                          );
-                        },
-                        icon: const Icon(Icons.location_city),
-                        label: const Text('Set Test Location (NYC)'),
-                        style: OutlinedButton.styleFrom(
-                          foregroundColor: AppTheme.infoColor,
-                          side: const BorderSide(color: AppTheme.infoColor),
-                          padding: const EdgeInsets.symmetric(vertical: 12),
-                        ),
-                      ),
-                    ),
                     const SizedBox(height: 16),
                     
                     // Coordinates

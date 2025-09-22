@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import '../../models/pump_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../theme/app_theme.dart';
+import '../../services/delivery_service.dart';
 
 class OrderCreationScreen extends StatefulWidget {
   final Pump pump;
@@ -193,6 +195,46 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
                             style: const TextStyle(
                               color: AppTheme.textSecondary,
                             ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          Icon(
+                            Icons.access_time,
+                            size: 16,
+                            color: AppTheme.successColor,
+                          ),
+                          const SizedBox(width: 4),
+                          Builder(
+                            builder: (context) {
+                              final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                              final user = authProvider.user;
+                              
+                              if (user != null && (user.lat != 0.0 || user.lng != 0.0)) {
+                                return Text(
+                                  DeliveryService.getDeliveryIn(
+                                    DeliveryService.getDeliveryTimeFromCoordinates(
+                                      LatLng(user.lat, user.lng),
+                                      LatLng(widget.pump.lat, widget.pump.lng),
+                                    ),
+                                  ),
+                                  style: const TextStyle(
+                                    color: AppTheme.successColor,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                );
+                              } else {
+                                return const Text(
+                                  'Location not available',
+                                  style: TextStyle(
+                                    color: AppTheme.textSecondary,
+                                    fontSize: 12,
+                                  ),
+                                );
+                              }
+                            },
                           ),
                         ],
                       ),
