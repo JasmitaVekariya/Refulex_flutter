@@ -85,4 +85,40 @@ class AuthService {
       };
     }
   }
+
+  Future<Map<String, dynamic>> verifyToken(String token) async {
+    try {
+      print('Verifying token...');
+      
+      final response = await http.get(
+        Uri.parse('$baseUrl/auth/verify'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      print('Token verification response status: ${response.statusCode}');
+      print('Token verification response body: ${response.body}');
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        return {
+          'success': true,
+          'user': data['user'],
+        };
+      } else {
+        return {
+          'success': false,
+          'message': 'Token verification failed',
+        };
+      }
+    } catch (e) {
+      print('Token verification error: $e');
+      return {
+        'success': false,
+        'message': 'Network error: $e',
+      };
+    }
+  }
 }

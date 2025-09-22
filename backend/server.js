@@ -168,6 +168,26 @@ app.post('/api/auth/login', async (req, res) => {
   }
 });
 
+// Verify token
+app.get('/api/auth/verify', auth, async (req, res) => {
+  try {
+    // If we reach here, the token is valid (auth middleware passed)
+    res.json({
+      message: 'Token is valid',
+      user: {
+        id: req.user.id,
+        name: req.user.name,
+        email: req.user.email,
+        role: req.user.role,
+        lat: req.user.lat,
+        lng: req.user.lng
+      }
+    });
+  } catch (error) {
+    res.status(500).json({ message: 'Server error', error: error.message });
+  }
+});
+
 // Get nearby pumps
 app.get('/api/pumps/nearby', auth, async (req, res) => {
   try {

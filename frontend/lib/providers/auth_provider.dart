@@ -25,10 +25,12 @@ class AuthProvider with ChangeNotifier {
       
       if (token != null) {
         _token = token;
-        // You could verify token with backend here
-        final userData = prefs.getString('user');
-        if (userData != null) {
-          // Parse user data from stored string
+        
+        // Verify token with backend
+        final isValid = await _verifyToken(token);
+        
+        if (isValid) {
+          // Load user data from stored preferences
           _user = User.fromJson({
             'id': prefs.getString('user_id') ?? '',
             'name': prefs.getString('user_name') ?? '',
@@ -37,14 +39,37 @@ class AuthProvider with ChangeNotifier {
             'lat': prefs.getDouble('user_lat') ?? 0.0,
             'lng': prefs.getDouble('user_lng') ?? 0.0,
           });
+          print('AuthProvider: Auto-login successful for ${_user?.email}');
+        } else {
+          // Token is invalid, clear stored data
+          print('AuthProvider: Token invalid, clearing stored data');
+          await _clearStoredData();
         }
       }
     } catch (e) {
       print('Error checking auth status: $e');
+      await _clearStoredData();
     }
 
     _isLoading = false;
     notifyListeners();
+  }
+
+  Future<bool> _verifyToken(String token) async {
+    try {
+      final response = await _authService.verifyToken(token);
+      return response['success'] ?? false;
+    } catch (e) {
+      print('Error verifying token: $e');
+      return false;
+    }
+  }
+
+  Future<void> _clearStoredData() async {
+    _user = null;
+    _token = null;
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.clear();
   }
 
   Future<bool> login(String email, String password) async {
