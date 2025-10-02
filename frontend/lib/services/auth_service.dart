@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 class AuthService {
-  static const String baseUrl = 'http://10.174.143.160:5001/api';
+  static const String baseUrl = 'http://10.0.2.2:5001/api';
 
   Future<Map<String, dynamic>> login(String email, String password) async {
     try {

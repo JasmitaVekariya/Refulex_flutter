@@ -31,7 +31,7 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
       final token = authProvider.token;
 
       final response = await http.get(
-        Uri.parse('http://10.174.143.160:5001/api/pumps/my'),
+        Uri.parse('http://10.0.2.2:5001/api/pumps/my'),
         headers: {
           'Authorization': 'Bearer $token',
         },
@@ -60,7 +60,7 @@ class _OwnerPumpsScreenState extends State<OwnerPumpsScreen> {
       final token = authProvider.token;
 
       final response = await http.delete(
-        Uri.parse('http://10.174.143.160:5001/api/pumps/$pumpId'),
+        Uri.parse('http://10.0.2.2:5001/api/pumps/$pumpId'),
         headers: {
           'Authorization': 'Bearer $token',
         },

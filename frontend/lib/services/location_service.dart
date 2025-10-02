@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import '../providers/auth_provider.dart';
 
 class LocationService {
-  static const String _baseUrl = 'http://10.174.143.160:5001/api';
+  static const String _baseUrl = 'http://10.0.2.2:5001/api';
   
   /// Get current location with permission handling
   static Future<LatLng?> getCurrentLocation() async {

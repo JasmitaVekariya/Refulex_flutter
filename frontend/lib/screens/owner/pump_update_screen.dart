@@ -48,7 +48,7 @@ class _PumpUpdateScreenState extends State<PumpUpdateScreen> {
       final token = authProvider.token;
 
       final response = await http.put(
-        Uri.parse('http://10.174.143.160:5001/api/pumps/${widget.pump.id}'),
+        Uri.parse('http://10.0.2.2:5001/api/pumps/${widget.pump.id}'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

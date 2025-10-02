@@ -30,7 +30,7 @@ class _OwnerAnalyticsScreenState extends State<OwnerAnalyticsScreen> {
 
       // Fetch all orders for the owner
       final ordersResponse = await http.get(
-        Uri.parse('http://10.174.143.160:5001/api/orders/my'),
+        Uri.parse('http://10.0.2.2:5001/api/orders/my'),
         headers: {
           'Authorization': 'Bearer $token',
         },

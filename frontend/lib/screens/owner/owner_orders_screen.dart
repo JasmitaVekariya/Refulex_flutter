@@ -29,7 +29,7 @@ class _OwnerOrdersScreenState extends State<OwnerOrdersScreen> {
       final token = authProvider.token;
 
       final response = await http.get(
-        Uri.parse('http://10.174.143.160:5001/api/orders/my'),
+        Uri.parse('http://10.0.2.2:5001/api/orders/my'),
         headers: {
           'Authorization': 'Bearer $token',
         },
@@ -62,7 +62,7 @@ class _OwnerOrdersScreenState extends State<OwnerOrdersScreen> {
       final token = authProvider.token;
 
       final response = await http.put(
-        Uri.parse('http://10.174.143.160:5001/api/orders/$orderId'),
+        Uri.parse('http://10.0.2.2:5001/api/orders/$orderId'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

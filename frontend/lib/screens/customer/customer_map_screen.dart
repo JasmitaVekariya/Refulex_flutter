@@ -203,7 +203,7 @@ class _CustomerMapScreenState extends State<CustomerMapScreen> {
       final authProvider = Provider.of<AuthProvider>(context, listen: false);
       final token = authProvider.token;
 
-      final url = 'http://10.174.143.160:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=$_searchRadius';
+      final url = 'http://10.0.2.2:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=$_searchRadius';
       print('Loading pumps from: $url');
       print('Current location: ${_currentLocation!.latitude}, ${_currentLocation!.longitude}');
       print('Search radius: $_searchRadius km');

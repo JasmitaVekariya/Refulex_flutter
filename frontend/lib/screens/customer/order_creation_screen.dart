@@ -57,7 +57,7 @@ class _OrderCreationScreenState extends State<OrderCreationScreen> {
         );
 
         final response = await http.post(
-          Uri.parse('http://10.174.143.160:5001/api/orders'),
+          Uri.parse('http://10.0.2.2:5001/api/orders'),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',

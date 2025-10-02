@@ -74,7 +74,7 @@ class _PumpCreationScreenState extends State<PumpCreationScreen> {
         final token = authProvider.token;
 
         final response = await http.post(
-          Uri.parse('http://10.174.143.160:5001/api/pumps'),
+          Uri.parse('http://10.0.2.2:5001/api/pumps'),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',

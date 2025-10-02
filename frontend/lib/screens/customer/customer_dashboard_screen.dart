@@ -94,7 +94,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
       final token = authProvider.token;
 
       final response = await http.get(
-        Uri.parse('http://10.174.143.160:5001/api/orders/my'),
+        Uri.parse('http://10.0.2.2:5001/api/orders/my'),
         headers: {
           'Authorization': 'Bearer $token',
         },
@@ -125,7 +125,7 @@ class _CustomerDashboardScreenState extends State<CustomerDashboardScreen> {
 
       final response = await http.get(
         Uri.parse(
-          'http://10.174.143.160:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=25',
+          'http://10.0.2.2:5001/api/pumps/nearby?lat=${_currentLocation!.latitude}&lng=${_currentLocation!.longitude}&radius=25',
         ),
         headers: {
           'Authorization': 'Bearer $token',

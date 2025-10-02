@@ -53,7 +53,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
       final token = authProvider.token;
 
       final response = await http.put(
-        Uri.parse('http://10.174.143.160:5001/api/users/profile'),
+        Uri.parse('http://10.0.2.2:5001/api/users/profile'),
         headers: {
           'Authorization': 'Bearer $token',
           'Content-Type': 'application/json',

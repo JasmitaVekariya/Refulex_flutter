@@ -233,54 +233,27 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 32),
                 
                 // Test accounts info
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: AppTheme.lightGray,
-                    borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: AppTheme.borderColor),
-                  ),
-                  child: Column(
-                    children: [
-                      const Row(
-                        children: [
-                          Icon(
-                            Icons.info_outline,
-                            color: AppTheme.infoColor,
-                            size: 20,
-                          ),
-                          SizedBox(width: 8),
-                          Text(
-                            'Test Accounts',
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              color: AppTheme.textPrimary,
-                              fontSize: 14,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      const Text(
-                        'Customer: customer@test.com / password123',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppTheme.textSecondary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                      const SizedBox(height: 4),
-                      const Text(
-                        'Owner: owner@test.com / password123',
-                        style: TextStyle(
-                          fontSize: 12,
-                          color: AppTheme.textSecondary,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ],
-                  ),
-                ),
+                // Container(
+                //   padding: const EdgeInsets.all(16),
+                //   decoration: BoxDecoration(
+                //     color: AppTheme.lightGray,
+                //     borderRadius: BorderRadius.circular(8),
+                //     border: Border.all(color: AppTheme.borderColor),
+                //   ),
+                //   child: Column(
+                //     children: [
+                //       const Row(
+                //         children: [
+                //           Icon(
+                //             Icons.info_outline,
+                //             color: AppTheme.infoColor,
+                //             size: 20,
+                //           ),
+                //         ],
+                //       ),
+                //     ],
+                //   ),
+                // ),
               ],
             ),
           ),

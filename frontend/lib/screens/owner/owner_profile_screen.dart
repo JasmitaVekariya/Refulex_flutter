@@ -46,7 +46,7 @@ class _OwnerProfileScreenState extends State<OwnerProfileScreen> {
       final token = authProvider.token;
 
       final response = await http.put(
-        Uri.parse('http://10.174.143.160:5001/api/users/profile'),
+        Uri.parse('http://10.0.2.2:5001/api/users/profile'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',

@@ -32,7 +32,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       final token = authProvider.token;
 
       final response = await http.get(
-        Uri.parse('http://10.174.143.160:5001/api/orders/${widget.order.id}'),
+        Uri.parse('http://10.0.2.2:5001/api/orders/${widget.order.id}'),
         headers: {
           'Authorization': 'Bearer $token',
         },
